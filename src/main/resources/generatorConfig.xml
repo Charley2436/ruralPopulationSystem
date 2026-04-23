@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE generatorConfiguration
+        PUBLIC "-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-generator-config_1_0.dtd">
+
+<generatorConfiguration>
+    <!-- 1. 配置数据库驱动（无需手动下载，Maven 已引入） -->
+    <context id="MySQLContext" targetRuntime="MyBatis3" defaultModelType="flat">
+            <!-- 避免生成重复代码的插件 -->
+            <plugin type="org.mybatis.generator.plugins.UnmergeableXmlMappersPlugin"/>
+
+            <!-- 2. 数据库连接信息（替换为你的 MySQL 账号密码） -->
+            <jdbcConnection driverClass="com.mysql.cj.jdbc.Driver"
+                            connectionURL="jdbc:mysql://localhost:3306/rps?useSSL=false&amp;serverTimezone=Asia/Shanghai"
+                            userId="root"
+                            password="1234"><!-- 你的 MySQL 密码 -->
+            </jdbcConnection>
+
+        <!-- 3. 生成实体类配置（路径：src/main/java/实体类包名） -->
+        <javaModelGenerator targetPackage="com.rural.population.entity"
+                            targetProject="src/main/java">
+            <property name="enableSubPackages" value="true"/> <!-- 按包分层 -->
+            <property name="trimStrings" value="true"/> <!-- 去除字符串前后空格 -->
+        </javaModelGenerator>
+
+        <!-- 4. 生成 Mapper XML 配置（路径：src/main/resources/mapper） -->
+        <sqlMapGenerator targetPackage="mapper"
+                         targetProject="src/main/resources">
+            <property name="enableSubPackages" value="true"/>
+        </sqlMapGenerator>
+
+        <!-- 5. 生成 Mapper 接口配置（路径：src/main/java/Mapper 包名） -->
+        <javaClientGenerator type="XMLMAPPER"
+                             targetPackage="com.rural.population.mapper"
+                             targetProject="src/main/java">
+            <property name="enableSubPackages" value="true"/>
+        </javaClientGenerator>
+
+        <!-- 6. 关键：配置待生成的表（你的系统5张核心表） -->
+        <!-- 贫困种类表 -->
+        <table tableName="poverty_type" domainObjectName="PovertyType">
+            <property name="useActualColumnNames" value="false"/> <!-- 不强制用表字段名作为属性名 -->
+            <generatedKey column="id" sqlStatement="MySQL" identity="true"/> <!-- 主键自增 -->
+        </table>
+        <!-- 行政区划表 -->
+        <table tableName="administrative" domainObjectName="Administrative">
+            <generatedKey column="id" sqlStatement="MySQL" identity="true"/>
+        </table>
+        <!-- 操作员表 -->
+        <table tableName="operator" domainObjectName="Operator">
+            <generatedKey column="id" sqlStatement="MySQL" identity="true"/>
+        </table>
+        <!-- 户头表 -->
+        <table tableName="household" domainObjectName="Household">
+            <generatedKey column="id" sqlStatement="MySQL" identity="true"/>
+        </table>
+        <!-- 家庭成员表 -->
+        <table tableName="family_member" domainObjectName="FamilyMember">
+            <generatedKey column="id" sqlStatement="MySQL" identity="true"/>
+        </table>
+    </context>
+</generatorConfiguration>
